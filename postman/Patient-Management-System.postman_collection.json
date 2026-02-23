@@ -1,0 +1,130 @@
+{
+  "info": {
+    "name": "Patient Management System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Patient",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/patients",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["patients"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"patientID\": \"P001\",\n  \"name\": \"Kasun Perera\",\n  \"NIC\": \"901234567V\",\n  \"age\": 34,\n  \"address\": \"45 Temple Road\",\n  \"previousHistory\": \"Asthma\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Simulate Age Update",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "http://localhost:3000/patients/age/simulate",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["patients", "age", "simulate"]
+        }
+      }
+    },
+    {
+      "name": "Update Patient Address",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/patients/P001/address",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["patients", "P001", "address"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"address\": \"102 Lake View\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Book Appointment",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/appointments",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["appointments"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"appointmentID\": \"A001\",\n  \"patientID\": \"P001\",\n  \"date\": \"2026-02-23\",\n  \"time\": \"10:00\",\n  \"doctorName\": \"Dr. Silva\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Check Doctor Availability",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3000/appointments/availability?doctorName=Dr.%20Silva&date=2026-02-23&time=10:00",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["appointments", "availability"],
+          "query": [
+            {
+              "key": "doctorName",
+              "value": "Dr. Silva"
+            },
+            {
+              "key": "date",
+              "value": "2026-02-23"
+            },
+            {
+              "key": "time",
+              "value": "10:00"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Cancel Appointment",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "http://localhost:3000/appointments/A001",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["appointments", "A001"]
+        }
+      }
+    }
+  ]
+}
